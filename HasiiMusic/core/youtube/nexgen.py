@@ -47,6 +47,16 @@ class NexGenApi:
     def enabled(self) -> bool:
         return bool(self.api_key) and time.monotonic() >= self._paused_until
 
+    OUTAGE_PAUSE = 1800  # seconds to stop trying after the API is unreachable
+
+    def _pause_for_outage(self, reason: str) -> None:
+        # Don't make every song wait for a dead server; try again later
+        self._paused_until = time.monotonic() + self.OUTAGE_PAUSE
+        logger.warning(
+            f"⚠️ NexGen API unreachable ({reason}); paused for {self.OUTAGE_PAUSE // 60} min. "
+            "Using yt-dlp + cookies meanwhile."
+        )
+
     def _pause_for_quota(self, reason: str) -> None:
         wait = _seconds_until_ist_midnight()
         self._paused_until = time.monotonic() + wait
@@ -62,7 +72,8 @@ class NexGenApi:
         endpoint = (
             f"{self.video_api_url}/video/{video_id}" if video else f"{self.api_url}/song/{video_id}"
         )
-        timeout = aiohttp.ClientTimeout(total=60)
+        # Fail fast if the server can't be reached; a song shouldn't wait a minute
+        timeout = aiohttp.ClientTimeout(total=60, sock_connect=10)
         try:
             async with aiohttp.ClientSession(timeout=timeout) as session:
                 for _ in range(self.MAX_POLLS):
@@ -96,6 +107,8 @@ class NexGenApi:
                     logger.warning(f"⚠️ NexGen API status '{status}' for {video_id}: {message}")
                     return None
                 logger.warning(f"⚠️ NexGen API still preparing {video_id}; using yt-dlp instead.")
+        except (aiohttp.ClientConnectionError, asyncio.TimeoutError) as e:
+            self._pause_for_outage(f"{type(e).__name__}: {e}".rstrip(": "))
         except Exception as e:
             logger.warning(f"⚠️ NexGen API error for {video_id}: {type(e).__name__}: {e}")
         return None
