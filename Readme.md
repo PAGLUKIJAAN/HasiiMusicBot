@@ -232,6 +232,7 @@ POT_PROVIDER_URL=
 | `COOKIE_URL` | YouTube cookies URL |
 | `YT_PROXY` | Proxy used for all yt-dlp traffic, e.g. `socks5://127.0.0.1:1080` (Cloudflare WARP) |
 | `POT_PROVIDER_URL` | URL of the bgutil PO token server, e.g. `http://127.0.0.1:4416` |
+| `NEXGEN_API_KEY` | Optional NexGenBots download API key (free plan at console.nexgenbots.xyz). Tried first; yt-dlp + cookies are used when it fails or the daily quota runs out |
 
 ---
 

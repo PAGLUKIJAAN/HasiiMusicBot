@@ -18,6 +18,7 @@ from typing import Optional
 import yt_dlp
 from HasiiMusic import config, logger
 from .network import ytdlp_network_opts
+from .nexgen import NexGenApi
 
 class Downloader:
     def __init__(self, cookies_manager, storage_manager, searcher):
@@ -31,6 +32,8 @@ class Downloader:
         # video_id -> time YouTube last refused it with the bot check.
         # Retrying right away only gets the IP/cookies flagged faster.
         self._bot_blocked: dict[str, float] = {}
+        # Optional download API, tried before yt-dlp + cookies
+        self._api = NexGenApi()
 
     BOT_BLOCK_COOLDOWN = 300  # seconds
 
@@ -70,7 +73,8 @@ class Downloader:
         url = "https://www.youtube.com/watch?v=" + video_id
 
         blocked_at = self._bot_blocked.get(video_id)
-        if blocked_at and time.monotonic() - blocked_at < self.BOT_BLOCK_COOLDOWN:
+        ytdlp_cooling = bool(blocked_at and time.monotonic() - blocked_at < self.BOT_BLOCK_COOLDOWN)
+        if ytdlp_cooling and (is_live or not self._api.enabled):
             logger.info(f"Skipping {video_id}: YouTube bot check hit recently, cooling down.")
             return None
 
@@ -191,6 +195,17 @@ class Downloader:
                 cached = _check_cache()
                 if cached:
                     return cached
+
+                # Download API first (keeps load off the cookie account)
+                if self._api.enabled:
+                    api_file = await self._api.download(video_id, video=video)
+                    if api_file and self._storage.is_valid_file(api_file):
+                        return api_file
+                    if api_file:
+                        self._storage.delete_stub(api_file)
+                if ytdlp_cooling:
+                    logger.info(f"Skipping {video_id}: YouTube bot check hit recently, cooling down.")
+                    return None
 
                 # limit how many downloads run at the same time
                 async with self._download_semaphore:

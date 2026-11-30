@@ -68,6 +68,13 @@ class Config:
         # bgutil PO token provider server, e.g. http://bgutil-provider:4416
         self.POT_PROVIDER_URL: str = getenv("POT_PROVIDER_URL", "").strip()
 
+        # OPTIONAL DOWNLOAD API (tried before yt-dlp + cookies)
+        # Free key: https://console.nexgenbots.xyz
+        self.NEXGEN_API_KEY: str = getenv("NEXGEN_API_KEY", "").strip()
+        self.NEXGEN_API_URL: str = getenv("NEXGEN_API_URL", "https://pvtz.nexgenbots.xyz").strip()
+        self.NEXGEN_VIDEO_API_URL: str = getenv(
+            "NEXGEN_VIDEO_API_URL", "https://api.video.nexgenbots.xyz").strip()
+
         # IMAGE URLS
         self.DEFAULT_THUMB: str = getenv(
             "DEFAULT_THUMB",
