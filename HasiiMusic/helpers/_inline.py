@@ -194,7 +194,7 @@ class Inline:
             rows += [
                 [
                     self.ikb(
-                        text=lang["owner"],
+                        text=lang["OWNER"],
                         url="https://t.me/SMART_OPll",
                     )
                 ]
