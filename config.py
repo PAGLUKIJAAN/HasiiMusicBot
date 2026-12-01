@@ -46,8 +46,8 @@ class Config:
 
         # SUPPORT LINKS
         self.SUPPORT_CHANNEL: str = getenv(
-            "SUPPORT_CHANNEL", "https://t.me/hasiimusic")
-        self.SUPPORT_CHAT: str = getenv("SUPPORT_CHAT", "https://t.me/TheInfinityAI")
+            "SUPPORT_CHANNEL", "https://t.me/GIRLS_BOYS_DP_STYLISH")
+        self.SUPPORT_CHAT: str = getenv("SUPPORT_CHAT", "https://t.me/SMART_MUSIC_SUPPORT")
 
         # EXCLUDED CHATS
         self.EXCLUDED_CHATS: List[int] = self._parse_excluded_chats()
