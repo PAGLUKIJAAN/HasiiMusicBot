@@ -194,8 +194,8 @@ class Inline:
             rows += [
                 [
                     self.ikb(
-                        text=lang["source"],
-                        url="https://github.com/hazindu/HasiiMusicBot",
+                        text=lang["owner"],
+                        url="https://t.me/SMART_OPll",
                     )
                 ]
             ]
