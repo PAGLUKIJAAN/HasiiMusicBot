@@ -73,7 +73,7 @@ self.DURATION_LIMIT: int = int(getenv("DURATION_LIMIT", "10000")) * 60
         self.NEXGEN_API_KEY: str = getenv("NEXGEN_API_KEY", "").strip()
         self.NEXGEN_API_URL: str = getenv("NEXGEN_API_URL", "http://Artistbotsapi.bond").strip()
         self.NEXGEN_VIDEO_API_URL: str = getenv(
-            "NEXGEN_VIDEO_API_URL", "https://api.video.nexgenbots.xyz").strip()
+            "NEXGEN_VIDEO_API_URL", "http://Artistbotsapi.bond").strip()
 
         # IMAGE URLS
         self.DEFAULT_THUMB: str = getenv(
