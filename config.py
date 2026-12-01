@@ -27,7 +27,7 @@ class Config:
         self.MONGO_URL: str = getenv("MONGO_DB_URI", "")
 
         # MUSIC BOT LIMITS
-self.DURATION_LIMIT: int = int(getenv("DURATION_LIMIT", "300")) * 60
+        self.DURATION_LIMIT: int = int(getenv("DURATION_LIMIT", "300")) * 60
         self.QUEUE_LIMIT: int = int(getenv("QUEUE_LIMIT", "30"))
         self.PLAYLIST_LIMIT: int = int(getenv("PLAYLIST_LIMIT", "20"))
         # Max total songs to autoload from a playlist (default: 60)
@@ -72,7 +72,7 @@ self.DURATION_LIMIT: int = int(getenv("DURATION_LIMIT", "300")) * 60
         self.NEXGEN_API_KEY: str = getenv("NEXGEN_API_KEY", "").strip()
         self.NEXGEN_API_URL: str = getenv("NEXGEN_API_URL", "http://Artistbotsapi.bond").strip()
         self.NEXGEN_VIDEO_API_URL: str = getenv(
-            "NEXGEN_VIDEO_API_URL", "http://Artistbotsapi.bond").strip()
+            "NEXGEN_VIDEO_API_URL ", "http://Artistbotsapi.bond").strip()
 
         # IMAGE URLS
         self.DEFAULT_THUMB: str = getenv(
