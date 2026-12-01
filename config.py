@@ -28,9 +28,9 @@ class Config:
 
         # MUSIC BOT LIMITS
 self.DURATION_LIMIT: int = int(getenv("DURATION_LIMIT", "10000")) * 60
-        self.QUEUE_LIMIT: int = int(getenv("QUEUE_LIMIT", "30"))
+        self.QUEUE_LIMIT: int = int(getenv("QUEUE_LIMIT", "20"))
         self.PLAYLIST_LIMIT: int = int(getenv("PLAYLIST_LIMIT", "20"))
-        # Max total songs to autoload from a playlist (default: 60)
+        # Max total songs to autoload from a playlist (default: 30)
         self.PLAYLIST_MAX: int = int(getenv("PLAYLIST_MAX", "60"))
         # ============ SPOTIFY API (Optional) ============
         # Spotify API credentials from https://developer.spotify.com/dashboard
