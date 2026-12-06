@@ -70,9 +70,9 @@ class Config:
         # OPTIONAL DOWNLOAD API (tried before yt-dlp + cookies)
         # Free key: https://console.nexgenbots.xyz
         self.NEXGEN_API_KEY: str = getenv("NEXGEN_API_KEY", "").strip()
-        self.NEXGEN_API_URL: str = getenv("NEXGEN_API_URL", "https://smart-music-api-production-d2a32ec5.up.railway.app").strip()
+        self.NEXGEN_API_URL: str = getenv("NEXGEN_API_URL", "https://console.nexgenbots.xyz/dashboard").strip()
         self.NEXGEN_VIDEO_API_URL: str = getenv(
-            "NEXGEN_VIDEO_API_URL ", "https://smart-music-api-production-d2a32ec5.up.railway.app").strip()
+            "NEXGEN_VIDEO_API_URL ", "https://console.nexgenbots.xyz/dashboard").strip()
 
         # IMAGE URLS
         self.DEFAULT_THUMB: str = getenv(
