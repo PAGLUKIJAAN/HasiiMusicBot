@@ -70,9 +70,9 @@ class Config:
         # OPTIONAL DOWNLOAD API (tried before yt-dlp + cookies)
         # Free key: https://console.nexgenbots.xyz
         self.NEXGEN_API_KEY: str = getenv("NEXGEN_API_KEY", "").strip()
-        self.NEXGEN_API_URL: str = getenv("NEXGEN_API_URL", "https://console.nexgenbots.xyz/dashboard").strip()
+        self.NEXGEN_API_URL: str = getenv("NEXGEN_API_URL", "https://3-25-100-233.sslip.io/download?url=G8PU1HjZZj4&type=video&api_key=ZEFRONFREE611922780744X").strip()
         self.NEXGEN_VIDEO_API_URL: str = getenv(
-            "NEXGEN_VIDEO_API_URL ", "https://console.nexgenbots.xyz/dashboard").strip()
+            "NEXGEN_VIDEO_API_URL ", "https://3-25-100-233.sslip.io/download?url=G8PU1HjZZj4&type=video&api_key=ZEFRONFREE611922780744X").strip()
 
         # IMAGE URLS
         self.DEFAULT_THUMB: str = getenv(
